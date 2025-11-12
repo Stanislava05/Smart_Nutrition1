@@ -1,0 +1,31 @@
+﻿@model IEnumerable<SmartNutrition.Models.Recipe>
+<h2>История на рецептите</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Заглавие</th>
+            <th>Калории</th>
+            <th>Протеин (г)</th>
+            <th>Въглехидрати (г)</th>
+            <th>Мазнини (г)</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Id</td>
+                <td><a asp-action="Details" asp-route-id="@r.Id">@r.Title</a></td>
+                <td>@r.Calories</td>
+                <td>@r.Protein</td>
+                <td>@r.Carbs</td>
+                <td>@r.Fat</td>
+                <td>@r.CreatedAt.ToLocalTime()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,44 @@
+﻿@model SmartNutrition.Models.Recipe
+<h2>@Model.Title</h2>
+<p>Създадена: @Model.CreatedAt.ToLocalTime()</p>
+
+<h4>Съставки</h4>
+<ul>
+    @foreach (var ing in Model.Ingredients)
+    {
+        <li>
+            @ing.Name - @ing.Quantity @ing.Unit
+            @if (ing.Nutrition != null)
+            {
+                <small> (@ing.Nutrition.Calories} kcal, P:@ing.Nutrition.Protein g)</small>
+            }
+        </li>
+    }
+</ul>
+
+@if (Model.TotalNutrition != null)
+{
+    <h4>Общо</h4>
+    <p>Калории: @Model.TotalNutrition.Calories</p>
+    <p>Протеин: @Model.TotalNutrition.Protein g</p>
+    <p>Въглехидрати: @Model.TotalNutrition.Carbs g</p>
+    <p>Мазнини: @Model.TotalNutrition.Fat g</p>
+}
+
+<h4>Инструкции</h4>
+<pre>@Model.Instructions</pre>
+<style>
+    body {
+        background: linear-gradient(to right, #f9fafc, #f0f4ff);
+        min-height: 100vh;
+    }
+
+    footer {
+        margin-top: 80px;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        font-size: 1.1rem;
+    }
+</style>
